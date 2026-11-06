@@ -229,3 +229,40 @@
 .logo-nav img{display:block;height:34px;width:auto;filter:drop-shadow(0 0 10px rgba(59,130,246,.35));transition:transform .3s,filter .3s}
 .logo-nav:hover img{transform:scale(1.04);filter:drop-shadow(0 0 16px rgba(59,130,246,.6))}
 @media(max-width:540px){.logo-nav img{height:28px}}
+
+
+/* ── TESTIMONIALS ── */
+#testimonials{padding:clamp(80px,12vw,130px) 0;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);position:relative;overflow:hidden}
+#testimonials::before{content:'';position:absolute;top:-180px;left:-160px;width:600px;height:600px;background:radial-gradient(circle,rgba(59,130,246,.07),transparent 60%);pointer-events:none}
+.tshd{text-align:center;margin-bottom:60px}
+.tshd p{color:var(--muted);max-width:500px;margin:0 auto;font-size:1.04rem}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:stretch}
+.tcard{background:var(--panel);border:1px solid var(--border-lt);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;position:relative;transition:transform .4s var(--ease),border-color .4s,box-shadow .4s}
+.tcard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--blue),transparent);opacity:0;transition:opacity .4s;z-index:3}
+.tcard:hover{transform:translateY(-8px);border-color:var(--border);box-shadow:0 28px 70px rgba(59,130,246,.16)}
+.tcard:hover::before{opacity:1}
+.tshot{background:#050a16;border-bottom:1px solid var(--border-lt)}
+.tbar{display:flex;align-items:center;gap:7px;padding:11px 16px;background:rgba(255,255,255,.03);border-bottom:1px solid var(--border-lt)}
+.tbar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.14);display:block}
+.tbar i:first-child{background:#f87171}.tbar i:nth-child(2){background:#fbbf24}.tbar i:nth-child(3){background:#34d399}
+.tbar span{margin-left:10px;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.timg{position:relative;overflow:hidden;aspect-ratio:2/1}
+.timg img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block;transition:transform .9s var(--ease);animation:tpan 14s ease-in-out infinite alternate}
+@keyframes tpan{0%{transform:scale(1) translateY(0)}100%{transform:scale(1.06) translateY(-1.5%)}}
+.tcard:hover .timg img{animation-play-state:paused;transform:scale(1.08)}
+.timg::after{content:'';position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.12),transparent);transform:skewX(-18deg);transition:left .8s var(--ease);pointer-events:none}
+.tcard:hover .timg::after{left:140%}
+.tbody{padding:30px 30px 28px;display:flex;flex-direction:column;gap:18px;flex:1}
+.tquote-ic{width:42px;height:42px;border-radius:12px;background:rgba(59,130,246,.12);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--blue-lt);animation:tpulse 3.5s ease-in-out infinite}
+@keyframes tpulse{0%,100%{box-shadow:0 0 0 0 rgba(59,130,246,.0)}50%{box-shadow:0 0 22px rgba(59,130,246,.35)}}
+.tbody blockquote{font-size:1.02rem;line-height:1.8;color:var(--text);font-weight:500}
+.ttags{display:flex;flex-wrap:wrap;gap:8px}
+.ttags span{padding:6px 13px;border-radius:100px;border:1px solid var(--border);background:rgba(59,130,246,.07);color:var(--blue-lt);font-size:.74rem;font-weight:600;letter-spacing:.03em;transition:background .25s,transform .25s}
+.ttags span:hover{background:rgba(59,130,246,.18);transform:translateY(-2px)}
+.tclient{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:20px;border-top:1px solid var(--border-lt)}
+.tav{width:46px;height:46px;min-width:46px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--blue-dk));display:flex;align-items:center;justify-content:center;font-family:var(--fh);font-weight:800;font-size:1.1rem;color:#fff;box-shadow:0 0 18px var(--glow-s)}
+.tclient strong{display:block;font-family:var(--fh);font-size:.98rem;font-weight:700;line-height:1.3}
+.tclient small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
+@media(max-width:900px){.tgrid{grid-template-columns:1fr}}
+@media(max-width:540px){.tbody{padding:24px 20px 22px}.tbody blockquote{font-size:.97rem}.tshd{margin-bottom:40px}}
+@media(prefers-reduced-motion:reduce){.timg img,.tquote-ic{animation:none}}
